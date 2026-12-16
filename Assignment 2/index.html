@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+</head>
+<body>
+
+  <h2>Student Registration</h2>
+
+  <form action="#" method="post" enctype="multipart/form-data">
+    <p>
+      <label for="fullname">Full Name:</label><br>
+      <input type="text" id="fullname" name="fullname" value="Abdelrahman Ismail Hamdan" required>
+    </p>
+
+    <p>
+      <label for="email">Email:</label><br>
+      <input type="email" id="email" name="email" value="hmdan192004@hotmail.com" required>
+    </p>
+
+    <p>
+      <label for="pass">Password:</label><br>
+      <input type="password" id="pass" name="pass" minlength="6" required>
+    </p>
+
+    <p>
+      <label for="birth">Date of Birth:</label><br>
+      <input type="date" id="birth" name="birth" required>
+    </p>
+
+    <p>
+      <label for="major">Major:</label><br>
+      <select id="major" name="major" required>
+        <option value="">Choose major</option>
+        <option value="smart_systems_engineering" selected>Smart Systems and Computer Engineering</option>
+        <option value="cs">Computer Science</option>
+        <option value="it">Information Technology</option>
+      </select>
+    </p>
+
+    <p>
+      Gender:<br>
+      <input type="radio" id="male" name="gender" value="male" checked>
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female">
+      <label for="female">Female</label>
+    </p>
+
+    <p>
+      Skills:<br>
+      <input type="checkbox" id="java" name="skills" value="java" checked>
+      <label for="java">Java</label><br>
+      <input type="checkbox" id="html" name="skills" value="html" checked>
+      <label for="html">HTML</label><br>
+      <input type="checkbox" id="python" name="skills" value="python" checked>
+      <label for="python">Python</label>
+    </p>
+
+    <p>
+      <label for="level">Level (1 - 10):</label><br>
+      <input type="range" id="level" name="level" min="1" max="10" value="6">
+    </p>
+
+    <p>
+      <label for="cvfile">Upload File:</label><br>
+      <input type="file" id="cvfile" name="cvfile">
+    </p>
+
+    <p>
+      <label for="notes">Notes:</label><br>
+      <textarea id="notes" name="notes" rows="4" cols="40" required>Al-Aqsa University - Smart Systems and Computer Engineering</textarea>
+    </p>
+
+    <p>
+      <input type="checkbox" id="agree" name="agree" required>
+      <label for="agree">I confirm the details are correct</label>
+    </p>
+
+    <button type="submit">Submit</button>
+    <button type="reset">Clear</button>
+  </form>
+
+</body>
+</html>
