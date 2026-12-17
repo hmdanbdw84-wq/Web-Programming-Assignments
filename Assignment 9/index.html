@@ -1,1 +1,271 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قائمة مهام مساقات جامعة الأقصى - عبد الرحمن إسماعيل حمدان</title>
+  <style>
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background-color: #f4f6f8;
+      color: #222222;
+      margin: 0;
+      padding: 25px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 25px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #1f3a52;
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+
+    .student-info {
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .task-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"],
+    select {
+      padding: 8px 10px;
+      font-size: 14px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      background-color: #ffffff;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    button {
+      background-color: #2b5c8f;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1e4368;
+    }
+
+    .delete-btn {
+      background-color: #b91c1c;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background-color: #991b1b;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background-color: #fafafa;
+      font-size: 14px;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .course-tag {
+      background-color: #eef3f8;
+      color: #1f3a52;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .completed .task-text {
+      text-decoration: line-through;
+      color: #777777;
+    }
+
+    .summary {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 12px 15px;
+      font-size: 14px;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #666666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>قائمة مهام مساقات جامعة الأقصى</h1>
+    <div class="student-info">
+      الطالب: عبد الرحمن إسماعيل حمدان | هندسة النظم الذكية والحاسوب 
+    </div>
+
+    <div class="task-form">
+      <input type="text" id="taskInput" placeholder="اكتب مهمة دراسية جديدة...">
+      <select id="courseSelect">
+        <option value="أمن البيانات والانظمة المحوسبة">أمن البيانات والانظمة المحوسبة</option>
+        <option value="الاتصالات اللاسلكية">الاتصالات اللاسلكية</option>
+        <option value="برمجة وتطوير الويب 1">برمجة وتطوير الويب 1</option>
+        <option value="شبكات الحاسوب وتراسل البيانات">شبكات الحاسوب وتراسل البيانات</option>
+        <option value="معالجة الأنماط">معالجة الأنماط</option>
+        <option value="هندسة برمجيات">هندسة برمجيات</option>
+      </select>
+      <button type="button" onclick="addTask()">إضافة مهمة</button>
+    </div>
+
+    <ul id="taskList">
+      <li>
+        <div class="task-left">
+          <input type="checkbox" class="task-check" onchange="updateSummary()">
+          <span class="task-text">رفع التعيينات على GitHub</span>
+          <span class="course-tag">برمجة وتطوير الويب 1</span>
+        </div>
+        <button type="button" class="delete-btn" onclick="deleteTask(this)">حذف</button>
+      </li>
+      <li>
+        <div class="task-left">
+          <input type="checkbox" class="task-check" onchange="updateSummary()">
+          <span class="task-text">مراجعة مختبرات الشبكات والراوترات</span>
+          <span class="course-tag">شبكات الحاسوب وتراسل البيانات</span>
+        </div>
+        <button type="button" class="delete-btn" onclick="deleteTask(this)">حذف</button>
+      </li>
+      <li>
+        <div class="task-left">
+          <input type="checkbox" class="task-check" onchange="updateSummary()">
+          <span class="task-text">إكمال تقارير الاتصالات اللاسلكية</span>
+          <span class="course-tag">الاتصالات اللاسلكية</span>
+        </div>
+        <button type="button" class="delete-btn" onclick="deleteTask(this)">حذف</button>
+      </li>
+    </ul>
+
+    <div class="summary">
+      إجمالي المهام: <strong id="totalTasks">3</strong> | المهام المنجزة: <strong id="doneTasks">0</strong>
+    </div>
+
+    <div class="footer">
+      جامعة الأقصى - برمجة وتطوير الويب 1
+    </div>
+  </div>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const select = document.getElementById("courseSelect");
+      const text = input.value.trim();
+      const course = select.value;
+
+      if (text === "") {
+        return;
+      }
+
+      const li = document.createElement("li");
+
+      const leftDiv = document.createElement("div");
+      leftDiv.className = "task-left";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "task-check";
+      checkbox.onchange = updateSummary;
+
+      const spanText = document.createElement("span");
+      spanText.className = "task-text";
+      spanText.textContent = text;
+
+      const spanCourse = document.createElement("span");
+      spanCourse.className = "course-tag";
+      spanCourse.textContent = course;
+
+      leftDiv.appendChild(checkbox);
+      leftDiv.appendChild(spanText);
+      leftDiv.appendChild(spanCourse);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "delete-btn";
+      delBtn.textContent = "حذف";
+      delBtn.onclick = function () {
+        deleteTask(delBtn);
+      };
+
+      li.appendChild(leftDiv);
+      li.appendChild(delBtn);
+
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+      updateSummary();
+    }
+
+    function deleteTask(button) {
+      const li = button.parentElement;
+      li.remove();
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const items = document.querySelectorAll("#taskList li");
+      let doneCount = 0;
+
+      for (let i = 0; i < items.length; i++) {
+        const check = items[i].querySelector(".task-check");
+        if (check.checked) {
+          items[i].classList.add("completed");
+          doneCount++;
+        } else {
+          items[i].classList.remove("completed");
+        }
+      }
+
+      document.getElementById("totalTasks").textContent = items.length;
+      document.getElementById("doneTasks").textContent = doneCount;
+    }
+  </script>
+
+</body>
+</html>
